@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website RT - Rukun Tetangga</title>
+    <style>
+        /* Reset dan Font */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; line-height: 1.6; color: #333; }
+        
+        /* Navbar */
+        nav { position: fixed; top: 0; width: 100%; background: linear-gradient(45deg, #00b4d8, #90e0ef); z-index: 1000; padding: 10px 0; }
+        nav .container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+        nav .logo { color: #fff; font-size: 24px; font-weight: bold; }
+        nav ul { list-style: none; display: flex; }
+        nav ul li { margin: 0 15px; }
+        nav ul li a { color: #fff; text-decoration: none; font-weight: bold; transition: color 0.3s; }
+        nav ul li a:hover { color: #ffd60a; }
+        .hamburger { display: none; cursor: pointer; }
+        .hamburger div { width: 25px; height: 3px; background: #fff; margin: 5px; transition: 0.3s; }
+        
+        /* Sections */
+        section { padding: 80px 20px; min-height: 100vh; }
+        #beranda { background: linear-gradient(45deg, #caf0f8, #ade8f4); text-align: center; }
+        #informasi-rt { background: #fff; }
+        #layanan-warga { background: linear-gradient(45deg, #a7c957, #f2cc8f); }
+        #keuangan { background: #fff; }
+        #galeri { background: linear-gradient(45deg, #ffb703, #fb8500); }
+        
+        /* Hero */
+        .hero h1 { font-size: 3rem; margin-bottom: 20px; color: #023e8a; }
+        .hero p { font-size: 1.2rem; margin-bottom: 30px; }
+        .btn { display: inline-block; padding: 10px 20px; background: #ffd60a; color: #333; text-decoration: none; border-radius: 5px; transition: background 0.3s; }
+        .btn:hover { background: #ffb703; }
+        
+        /* Cards */
+        .card { background: #fff; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); padding: 20px; margin: 20px 0; }
+        .card h3 { color: #023e8a; margin-bottom: 10px; }
+        
+        /* Gallery */
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .gallery img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; }
+        
+        /* WhatsApp Button */
+        .whatsapp-btn { position: fixed; bottom: 20px; right: 20px; background: #25d366; color: #fff; border-radius: 50%; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; font-size: 24px; text-decoration: none; box-shadow: 0 4px 8px rgba(0,0,0,0.3); z-index: 1000; }
+        .whatsapp-btn:hover { background: #128c7e; }
+        
+        /* Responsivitas */
+        @media (max-width: 768px) {
+            nav ul { display: none; position: absolute; top: 60px; left: 0; width: 100%; background: linear-gradient(45deg, #00b4d8, #90e0ef); flex-direction: column; }
+            nav ul.active { display: flex; }
+            .hamburger { display: block; }
+            .hero h1 { font-size: 2rem; }
+            section { padding: 60px 10px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav>
+        <div class="container">
+            <div class="logo">RT 15 / RW 09 TAMAN ASTER</div>
+            <ul id="nav-menu">
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#informasi-rt">Informasi RT</a></li>
+                <li><a href="#layanan-warga">Layanan Warga</a></li>
+                <li><a href="#keuangan">Keuangan</a></li>
+                <li><a href="#galeri">Galeri</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Beranda -->
+    <section id="beranda" class="hero">
+        <h1>Selamat Datang di RT 15</h1>
+        <p>Informasi, layanan, dan kegiatan Rukun Tetangga kami. Mari bersama membangun komunitas yang harmonis!</p>
+        <a href="#informasi-rt" class="btn">Pelajari Lebih Lanjut</a>
+    </section>
+
+    <!-- Informasi RT -->
+    <section id="informasi-rt">
+        <div class="container">
+            <h2>Informasi RT</h2>
+            <div class="card">
+                <h3>Tentang Kami</h3>
+                <p>RT 15 terletak di Perumahan Taman Aster Cibitung. Kami berkomitmen untuk melayani warga dengan berbagai program sosial dan kegiatan komunitas.</p>
+            </div>
+            <div class="card">
+                <h3>Kontak</h3>
+                <p>Ketua RT: lukman hakim<br>Email: rt1509@gmail.com<br>Telepon: 082100000000</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Layanan Warga -->
+    <section id="layanan-warga">
+        <div class="container">
+            <h2>Layanan Warga</h2>
+            <div class="card">
+                <h3>Pengaduan</h3>
+                <p>Laporkan masalah lingkungan atau keamanan melalui form online atau WhatsApp.</p>
+            </div>
+            <div class="card">
+                <h3>Program Sosial</h3>
+                <p>Ikuti kegiatan gotong royong, posyandu, dan bantuan sosial.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keuangan -->
+    <section id="keuangan">
+        <div class="container">
+            <h2>Keuangan RT</h2>
+            <div class="card">
+                <h3>Laporan Keuangan</h3>
+                <p>Pemasukan: Rp [Jumlah]<br>Pengeluaran: Rp [Jumlah]<br>Saldo: Rp [Jumlah]</p>
+            </div>
+            <div class="card">
+                <h3>Iuran Warga</h3>
+                <p>Bayar iuran bulanan melalui transfer atau tunai. Info lebih lanjut hubungi admin.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri -->
+    <section id="galeri">
+        <div class="container">
+            <h2>Galeri Kegiatan</h2>
+            <div class="gallery">
+                <img src="https://via.placeholder.com/300x200?text=Kegiatan+1" alt="Kegiatan 1">
+                <img src="https://via.placeholder.com/300x200?text=Kegiatan+2" alt="Kegiatan 2">
+                <img src="https://via.placeholder.com/300x200?text=Kegiatan+3" alt="Kegiatan 3">
+                <img src="https://via.placeholder.com/300x200?text=Kegiatan+4" alt="Kegiatan 4">
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/6281234567890?text=Halo%20RT,%20saya%20ingin%20bertanya%20tentang..." class="whatsapp-btn" target="_blank">💬</a>
+
+    <script>
+        // Toggle menu mobile
+        function toggleMenu() {
+            const menu = document.getElementById('nav-menu');
+            menu.classList.toggle('active');
+        }
+        
+        // Smooth scroll untuk navigasi
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+                // Tutup menu mobile setelah klik
+                document.getElementById('nav-menu').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
